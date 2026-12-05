@@ -3,7 +3,7 @@ import { Router } from 'express';
 import {
   findAllInvoices,
   findInvoiceById
-} from './invoice.service.ts';
+} from '../services/invoice.server.ts';
 
 const router = Router();
 
