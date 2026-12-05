@@ -31,7 +31,7 @@ export default function InvoicePage() {
         <h1>Faturas</h1>
 
         <main>
-            {!error ? <InvoiceTable datas={invoices} /> : <p>{error}</p>} 
+            {loading ? <p>Carregando...</p> : error ? <p>{error}</p> : <InvoiceTable datas={invoices} />}
         </main>
     </>;
 }

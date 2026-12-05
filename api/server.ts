@@ -10,13 +10,15 @@ app.get('/api/health', (_request, response) => {
 
 app.use('/api/invoices', invoiceRouter);
 
+app.use(express.static('../web/dist'));
+
 app.use((_request, response) => {
   response.status(404).json({
     error: {
       status: 404,
-      message: 'Recurso não encontrado.',
-    },
+      message: 'Recurso não encontrado.'
+    }
   });
 });
 
-app.listen(3000);
+app.listen(process.env.PORT);

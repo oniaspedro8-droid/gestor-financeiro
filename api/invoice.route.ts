@@ -1,32 +1,29 @@
-import {Router} from 'express';
+import { Router } from 'express';
 
 import {
-
   findAllInvoices,
   findInvoiceById
-} from './invoice.server.ts';
+} from './invoice.service.ts';
 
-const router = Router(); 
+const router = Router();
 
 router.get('/', (_request, response) => {
-const invoices = findAllInvoices();
+  const invoices = findAllInvoices();
 
- setTimeout(() => response.status(200).json(invoices), 5000);
+  response.status(200).json(invoices);
 });
-
 
 router.get('/:id', (request, response) => {
   const id = Number(request.params.id);
 
- const invoice = findInvoiceById(id);
+  const invoice = findInvoiceById(id);
 
-  if (!invoice)
-    response.status(404).json({
-      error: {
-        status: 404,
-        message: 'Fatura não encontrada.',
-      },
-    });
+  if (!invoice) response.status(404).json({
+    error: {
+      status: 404,
+      message: 'Fatura não encontrada.'
+    }
+  });
 
   response.status(200).json(invoice);
 });

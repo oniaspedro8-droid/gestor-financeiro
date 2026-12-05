@@ -1,6 +1,6 @@
 {
   "name": "gefina",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Sistema de getão de contas a receber.",
   "author": "Pedro Onias",
   "scripts": {
@@ -12,6 +12,6 @@
     "@biomejs/biome": "2.6.4"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "^6.3.0"
+    "@vitejs/plugin-react": "^6.3.1"
   }
 }
